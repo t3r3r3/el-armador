@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>El Armador</title>
+  <meta name="description" content="Junto el material de la semana y armo el pedido para escribir el borrador del newsletter.">
+
+  <!-- Las tipografías se traen de Google Fonts. Si no hay internet,
+       el navegador usa las de reserva que definimos en estilos.css.
+       Bodoni Moda para la masthead, Archivo para la interfaz,
+       IBM Plex Mono para datos y números. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="envoltorio">
+
+  <header class="cabecera">
+    <div class="filete">Mesa de trabajo · newsletter</div>
+    <h1>El <em>Armador</em></h1>
+    <div class="doble-regla"></div>
+    <div class="datos">
+      <span>Junto el material y armo el pedido</span>
+      <span id="hoy"></span>
+    </div>
+  </header>
+
+  <p class="aviso">
+    Junto los links de la semana con tus notas, y con eso arma un pedido largo
+    y ordenado para pegar en Claude o ChatGPT. <strong>No escribe el texto:</strong>
+    te ahorra juntar, clasificar y formatear, que es la parte tediosa.
+    Todo queda guardado en tu navegador.
+  </p>
+
+
+  <!-- ============ TU GUÍA DE ESTILO ============ -->
+  <h2>Tu guía de estilo</h2>
+
+  <p class="aviso">
+    <strong>Esto es lo más importante de la herramienta.</strong>
+    Sin una guía tuya, el borrador sale con voz de nadie. Viene una de ejemplo:
+    reemplazala. Lo que mejor funciona es destilarla de números que ya publicaste —
+    tomá dos o tres y anotá qué se repite: cómo abrís, largo de cada ítem,
+    cómo presentás a alguien por primera vez, qué nunca decís.
+  </p>
+
+  <div class="formulario">
+    <div class="campo">
+      <label for="guia">Instrucciones para el modelo</label>
+      <textarea id="guia" rows="14"></textarea>
+      <span class="ayuda">Escribila en el idioma en el que se publica el newsletter: las instrucciones en el mismo idioma que la salida funcionan mejor.</span>
+    </div>
+
+    <div class="campo">
+      <label for="secciones-lista">Secciones, una por línea, en orden</label>
+      <textarea id="secciones-lista" rows="6"></textarea>
+      <span class="ayuda">La primera es la nota principal. La última es el cierre breve. Podés reordenarlas acá cuando quieras.</span>
+    </div>
+
+    <div class="barra-botones">
+      <button id="btn-restaurar-guia" class="secundario">Volver a la guía de ejemplo</button>
+    </div>
+  </div>
+
+
+  <!-- ============ EL NÚMERO ============ -->
+  <h2>El número</h2>
+  <div class="formulario">
+    <div class="fila">
+      <div class="campo">
+        <label for="fecha">Fecha del número</label>
+        <input type="date" id="fecha">
+      </div>
+      <div class="campo">
+        <label for="topstory-tema">Tema de la nota principal</label>
+        <input type="text" id="topstory-tema" placeholder="De qué se trata el tema del número">
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============ CARGAR UNA ENTRADA ============ -->
+  <h2 id="titulo-formulario">Nueva entrada</h2>
+  <div class="formulario">
+
+    <div class="fila">
+      <div class="campo">
+        <label for="seccion">Sección</label>
+        <select id="seccion"></select>
+        <span class="ayuda">La última sección de tu lista siempre se arma al final.</span>
+      </div>
+
+      <div class="campo">
+        <label for="bloque">Subtítulo del bloque <em>(opcional)</em></label>
+        <input type="text" id="bloque" placeholder="El título que agrupa dos o tres ítems">
+        <span class="ayuda">Dejalo vacío si el ítem va suelto.</span>
+      </div>
+    </div>
+
+    <div class="campo" id="campo-otra" hidden>
+      <label for="seccion-otra">Nombre de la sección nueva</label>
+      <input type="text" id="seccion-otra" placeholder="SPORT / EDUCATION / SECURITY">
+      <span class="ayuda">Se suma a tu lista, anteúltima, para que el cierre siga siendo el cierre.</span>
+    </div>
+
+    <div class="campo">
+      <label for="etiqueta">Etiqueta en negrita</label>
+      <input type="text" id="etiqueta" placeholder="La frase corta que abre el ítem">
+      <span class="ayuda">Corta y con filo. Si no se te ocurre, dejala vacía y la propone el modelo.</span>
+    </div>
+
+    <div class="fila">
+      <div class="campo" id="campo-link">
+        <label for="link">Link</label>
+        <input type="url" id="link" placeholder="https://...">
+        <span class="ayuda">Si dejás los hechos vacíos, el modelo abre este link y saca los datos de ahí.</span>
+      </div>
+      <div class="campo">
+        <label for="fuente">Fuente</label>
+        <input type="text" id="fuente" placeholder="El medio, o quién te lo pasó">
+      </div>
+    </div>
+
+    <div class="campo" id="campo-hechos">
+      <label for="hechos">Hechos duros <em>(opcional si hay link)</em></label>
+      <textarea id="hechos" rows="5" placeholder="Pegá acá las frases con los datos: cifras, nombres completos con cargo, fechas, citas textuales."></textarea>
+      <span class="ayuda">Lo que pegues acá tiene prioridad sobre lo que el modelo lea. Hace falta esto o un link: uno de los dos.</span>
+    </div>
+
+    <div class="campo">
+      <label for="angulo">Tu ángulo</label>
+      <textarea id="angulo" rows="3" placeholder="Por qué importa, qué contexto le falta al lector, con qué conecta."></textarea>
+    </div>
+
+    <div class="barra-botones">
+      <button id="btn-agregar">Agregar entrada</button>
+      <button id="btn-cancelar" class="secundario" hidden>Cancelar edición</button>
+    </div>
+  </div>
+
+
+  <!-- ============ MATERIAL CARGADO ============ -->
+  <h2>Material del número <span id="contador"></span></h2>
+  <div id="lista"></div>
+
+
+  <!-- ============ GENERAR ============ -->
+  <h2>Generar el pedido</h2>
+
+  <p class="aviso">
+    Esto arma un texto largo con tu guía de estilo y todo el material.
+    <strong>Copialo y pegalo en Claude o ChatGPT</strong> para que escriba el borrador.
+    Después revisás y verificás: el modelo escribe, vos respondés por lo que se publica.
+  </p>
+
+  <div class="barra-botones">
+    <button id="btn-generar">Generar prompt</button>
+    <button id="btn-copiar" class="secundario">Copiar</button>
+  </div>
+
+  <div class="campo" style="margin-top:1rem">
+    <textarea id="salida" readonly placeholder="El pedido generado va a aparecer acá."></textarea>
+  </div>
+
+
+  <!-- ============ CERRAR Y ARCHIVAR ============ -->
+  <h2>Cuando ya publicaste</h2>
+
+  <p class="aviso">
+    <strong>Cerrar número</strong> archiva lo de esta semana y te deja la mesa limpia,
+    con la fecha ya adelantada siete días. Nada se pierde: los números anteriores
+    quedan abajo y podés recuperarlos.
+  </p>
+
+  <div class="barra-botones">
+    <button id="btn-cerrar-numero">Cerrar número</button>
+    <button id="btn-exportar" class="secundario">Exportar copia de seguridad</button>
+    <button id="btn-importar" class="secundario">Importar</button>
+    <button id="btn-vaciar" class="peligro">Vaciar todo</button>
+    <input type="file" id="archivo-importar" accept=".json" hidden>
+  </div>
+
+
+  <!-- ============ NÚMEROS ANTERIORES ============ -->
+  <h2>Números anteriores</h2>
+  <div id="archivo"></div>
+
+  <p class="aviso">
+    Todo esto vive en el <strong>localStorage</strong> de este navegador, en tu computadora.
+    No sale a ningún servidor: ni tu guía de estilo, ni tus links, ni tus notas.
+    Pero si limpiás los datos del navegador, se borra: exportá una copia cada tanto.
+  </p>
+
+</div>
+
+<script src="guion.js"></script>
+</body>
+</html>

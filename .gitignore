@@ -1,0 +1,13 @@
+# Copias de seguridad exportadas desde la herramienta.
+# Contienen tus links, tus notas y tu guía de estilo: no van al repo.
+*.json
+armador-*.json
+
+# Guías de estilo personales
+mi-guia*.md
+guia-*.md
+
+# Basura del sistema
+.DS_Store
+Thumbs.db
+desktop.ini

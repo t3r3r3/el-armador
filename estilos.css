@@ -1,0 +1,626 @@
+/* ===================================================================
+   El Armador
+   estilos.css — toda la estética del proyecto vive acá.
+
+   DIRECCIÓN: mesa de corrección de diario.
+   Papel de diario, tinta negra, y un solo rojo: el del lápiz del
+   corrector. Las entradas se numeran en el margen como una galera
+   de imprenta. Las reglas horizontales son negras y finas, como en
+   un diario impreso. El rojo aparece poco, y cuando aparece,
+   significa "mirá esto".
+
+   Bloques:
+   1. Variables (paleta, tipografías, medidas)
+   2. Base y textura de papel
+   3. Cabecera (la masthead)
+   4. Títulos de sección
+   5. Formulario
+   6. Botones
+   7. Lista de entradas
+   8. Salida y avisos
+   9. Movimiento
+   =================================================================== */
+
+
+/* === 1. VARIABLES =================================================
+   Una "variable" es un valor con nombre. Cambiás el rojo acá una
+   vez y cambia en toda la página.
+   ================================================================= */
+
+:root {
+  /* --- Papel de diario --- */
+  --papel:        #eeeae1;   /* newsprint: nunca blanco puro */
+  --papel-alto:   #f7f4ed;   /* los recuadros, un tono más claro */
+  --papel-hondo:  #e4dfd3;   /* fondos hundidos: campos de texto */
+
+  /* --- Tinta --- */
+  --tinta:        #14120e;
+  --tinta-media:  #4b473e;
+  --tinta-suave:  #7d786c;
+  --linea:        #c6c0b0;
+  --linea-fuerte: #14120e;
+
+  /* --- El lápiz del corrector: el único color de la página --- */
+  --rojo:         #c1301a;
+  --rojo-tenue:   #f2ded8;
+
+  /* --- Tipografías ---
+     Bodoni Moda: la didona de las masthead de diario. Solo para el
+       título grande, donde el contraste alto se luce.
+     Archivo: grotesca de trabajo. Toda la interfaz: etiquetas,
+       botones, títulos de entrada. Tiene la densidad de un copete.
+     IBM Plex Mono: datos, links, números de galera y el prompt.
+       Donde importa que cada caracter ocupe lo mismo. */
+  --display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  --sans:    "Archivo", "Helvetica Neue", Helvetica, sans-serif;
+  --mono:    "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+
+  /* --- Medidas --- */
+  --medida: 54rem;      /* el ancho de la columna de texto */
+  --margen: 3.2rem;     /* la calle izquierda donde cuelgan los números */
+}
+
+/* Escritorio de noche: se redefinen SOLO los colores.
+   El resto del CSS no se entera, porque usa los mismos nombres. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel:        #131210;
+    --papel-alto:   #1c1a16;
+    --papel-hondo:  #0d0c0a;
+    --tinta:        #e9e4d7;
+    --tinta-media:  #a8a294;
+    --tinta-suave:  #837d6f;
+    --linea:        #37332b;
+    --linea-fuerte: #6e6759;
+    --rojo:         #ff6b4a;
+    --rojo-tenue:   #2e1d18;
+  }
+}
+
+
+/* === 2. BASE Y TEXTURA ============================================ */
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 7rem;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: "kern" 1;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* El grano del papel. Es un SVG generado por el navegador (no hay
+   imagen que descargar) tirado encima de todo, sin interferir con
+   los clics. Muy sutil a propósito: se nota si lo sacás. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  body::before { opacity: .07; mix-blend-mode: screen; }
+}
+
+.envoltorio {
+  max-width: var(--medida);
+  margin: 0 auto;
+  padding-left: var(--margen);   /* la calle izquierda para los números */
+}
+
+@media (max-width: 40rem) {
+  :root { --margen: 0rem; }
+}
+
+
+/* === 3. LA CABECERA =============================================== */
+
+.cabecera {
+  margin: 0 0 3.5rem calc(var(--margen) * -1);
+  padding-top: 2.4rem;
+}
+
+/* El copete de arriba de todo */
+.cabecera .filete {
+  font-family: var(--mono);
+  font-size: .68rem;
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  color: var(--tinta-suave);
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--linea-fuerte);
+}
+
+.cabecera h1 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(3rem, 12vw, 6.5rem);
+  line-height: .84;
+  letter-spacing: -0.03em;
+  margin: 1.1rem 0 1.2rem;
+  text-transform: uppercase;
+}
+
+/* La única palabra en rojo de toda la página */
+.cabecera h1 em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--rojo);
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* La doble regla debajo de la masthead: gesto de diario impreso */
+.cabecera .doble-regla {
+  border-top: 3px solid var(--linea-fuerte);
+  border-bottom: 1px solid var(--linea-fuerte);
+  height: 4px;
+}
+
+/* La fecha y la bajada, como el pie de masthead */
+.cabecera .datos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.4rem;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  color: var(--tinta-media);
+  padding-top: .55rem;
+}
+
+
+/* === 4. TÍTULOS DE SECCIÓN ========================================
+   Cada bloque de la herramienta lleva un número romano colgado en
+   la calle izquierda y una fila de puntos que llega hasta el borde,
+   como un índice de revista.
+   ================================================================= */
+
+body { counter-reset: bloque; }
+
+h2 {
+  counter-increment: bloque;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: .9rem;
+  font-family: var(--sans);
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  margin: 4rem 0 1.2rem;
+  padding-bottom: .45rem;
+  border-bottom: 2px solid var(--linea-fuerte);
+  white-space: nowrap;
+}
+
+/* El número colgado en el margen */
+h2::before {
+  content: counter(bloque, upper-roman);
+  position: absolute;
+  left: calc(var(--margen) * -1);
+  font-family: var(--mono);
+  font-size: .78rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--rojo);
+}
+
+/* Los puntos que rellenan hasta el borde derecho */
+h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  align-self: center;
+  background-image: radial-gradient(circle, var(--linea) 1px, transparent 1px);
+  background-size: 6px 6px;
+  background-repeat: repeat-x;
+}
+
+h2 #contador {
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  color: var(--tinta-suave);
+}
+
+@media (max-width: 40rem) {
+  h2 { padding-left: 2.2rem; }
+  h2::before { left: 0; }
+}
+
+
+/* === 5. FORMULARIO ================================================ */
+
+.formulario {
+  background: var(--papel-alto);
+  border: 1px solid var(--linea);
+  border-left: 2px solid var(--linea-fuerte);
+  padding: 1.6rem 1.5rem 1.4rem;
+}
+
+.campo { margin-bottom: 1.15rem; }
+
+.campo label {
+  display: block;
+  font-family: var(--mono);
+  font-size: .68rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  color: var(--tinta-media);
+  margin-bottom: .4rem;
+}
+
+.campo label em {
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: .04em;
+  color: var(--tinta-suave);
+}
+
+.campo .ayuda {
+  display: block;
+  font-family: var(--sans);
+  font-size: .8rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.45;
+  color: var(--tinta-suave);
+  margin-top: .38rem;
+  max-width: 42ch;
+}
+
+input, select, textarea {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: .95rem;
+  line-height: 1.5;
+  color: var(--tinta);
+  background: var(--papel-hondo);
+  border: 1px solid var(--linea);
+  border-radius: 0;              /* nada redondeado: esto es papel */
+  padding: .6rem .7rem;
+  transition: border-color .12s, background-color .12s;
+}
+
+input::placeholder, textarea::placeholder { color: var(--tinta-suave); opacity: .75; }
+
+textarea { resize: vertical; min-height: 5rem; }
+
+select {
+  font-family: var(--mono);
+  font-size: .85rem;
+  letter-spacing: .06em;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--tinta) 50%),
+                    linear-gradient(135deg, var(--tinta) 50%, transparent 50%);
+  background-position: right 1rem center, right .72rem center;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.2rem;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--rojo);
+  box-shadow: inset 3px 0 0 var(--rojo);
+  background: var(--papel-alto);
+}
+
+/* La marca del corrector: cuando falta algo, el campo se subraya en
+   rojo y el texto de ayuda pasa a rojo. */
+.campo.falta input,
+.campo.falta textarea {
+  border-color: var(--rojo);
+  background: var(--rojo-tenue);
+}
+
+.campo.falta .ayuda {
+  color: var(--rojo);
+  font-weight: 500;
+}
+
+.campo.falta label::after {
+  content: " ✕";
+  color: var(--rojo);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0 1.4rem;
+}
+
+
+/* === 6. BOTONES =================================================== */
+
+button {
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+  padding: .62rem 1.15rem;
+  border-radius: 0;
+  border: 1px solid var(--linea-fuerte);
+  background: var(--tinta);
+  color: var(--papel);
+  cursor: pointer;
+  transition: background-color .12s, color .12s, transform .06s;
+}
+
+button:hover { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+button:active { transform: translateY(1px); }
+
+button.secundario {
+  background: transparent;
+  color: var(--tinta);
+  border-color: var(--linea-fuerte);
+}
+
+button.secundario:hover { background: var(--tinta); color: var(--papel); }
+
+button.peligro {
+  background: transparent;
+  color: var(--rojo);
+  border-color: var(--rojo);
+}
+
+button.peligro:hover { background: var(--rojo); color: #fff; }
+
+/* Los botones de cada entrada: casi invisibles hasta que los mirás */
+button.chico {
+  font-size: .66rem;
+  letter-spacing: .1em;
+  padding: .18rem .4rem;
+  background: transparent;
+  color: var(--tinta-suave);
+  border-color: transparent;
+}
+
+button.chico:hover {
+  background: transparent;
+  color: var(--rojo);
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.barra-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  align-items: center;
+  margin-top: 1.3rem;
+}
+
+
+/* === 7. LISTA DE ENTRADAS =========================================
+   Cada entrada lleva su número de galera colgado en el margen, en
+   mono y con cero adelante: 01, 02, 03. El contador se reinicia en
+   cada sección.
+   ================================================================= */
+
+.grupo { margin-bottom: 2.6rem; counter-reset: entrada; }
+
+.grupo h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-family: var(--sans);
+  font-size: .76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--tinta);
+  margin: 0;
+  padding: .3rem 0;
+  border-top: 1px solid var(--linea-fuerte);
+  border-bottom: 1px solid var(--linea-fuerte);
+}
+
+.grupo h3 span:last-child {
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: .05em;
+  color: var(--rojo);
+}
+
+#archivo { counter-reset: entrada; }
+
+.entrada {
+  counter-increment: entrada;
+  position: relative;
+  border-bottom: 1px solid var(--linea);
+  padding: 1rem 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .5rem 1rem;
+}
+
+/* El número de galera, colgado afuera de la columna */
+.entrada::before {
+  content: counter(entrada, decimal-leading-zero);
+  position: absolute;
+  left: calc(var(--margen) * -1);
+  top: 1.05rem;
+  font-family: var(--mono);
+  font-size: .72rem;
+  color: var(--tinta-suave);
+}
+
+@media (max-width: 40rem) {
+  .entrada::before { display: none; }
+}
+
+.entrada .etiqueta {
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.entrada .angulo {
+  font-size: .87rem;
+  line-height: 1.5;
+  color: var(--tinta-media);
+  margin-top: .25rem;
+  max-width: 62ch;
+}
+
+.entrada .meta {
+  font-family: var(--mono);
+  font-size: .7rem;
+  letter-spacing: .04em;
+  color: var(--tinta-suave);
+  margin-top: .45rem;
+  word-break: break-word;
+}
+
+.entrada .meta a {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-color: var(--rojo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.entrada .meta a:hover { color: var(--rojo); }
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .05rem;
+}
+
+/* Marcas de estado.
+   .marca-lee-link → no pegaste datos pero hay link: el modelo lo abre.
+                     Es informativa, así que va en tinta, no en rojo.
+   .marca-falta    → no hay datos ni link. Esa sí es del lápiz rojo. */
+.marca-lee-link,
+.marca-falta {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: .64rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  padding: .1rem .4rem;
+  margin-top: .5rem;
+}
+
+.marca-lee-link {
+  color: var(--tinta-media);
+  border: 1px dashed var(--linea-fuerte);
+}
+
+.marca-falta {
+  color: #fff;
+  background: var(--rojo);
+  border: 1px solid var(--rojo);
+}
+
+@media (prefers-color-scheme: dark) {
+  .marca-falta { color: #1a0d09; }
+}
+
+.vacio {
+  font-family: var(--mono);
+  font-size: .8rem;
+  color: var(--tinta-suave);
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--linea);
+}
+
+
+/* === 8. SALIDA Y AVISOS =========================================== */
+
+#salida {
+  font-family: var(--mono);
+  font-size: .78rem;
+  line-height: 1.6;
+  min-height: 20rem;
+  background: var(--papel-hondo);
+  border-left: 2px solid var(--linea-fuerte);
+  white-space: pre-wrap;
+}
+
+.aviso {
+  font-size: .87rem;
+  line-height: 1.55;
+  color: var(--tinta-media);
+  background: var(--papel-alto);
+  border-left: 2px solid var(--rojo);
+  padding: .75rem .95rem;
+  margin: 1.2rem 0;
+  max-width: 62ch;
+}
+
+.aviso strong { color: var(--tinta); font-weight: 600; }
+
+
+/* === 9. MOVIMIENTO ================================================
+   Poco y con motivo. Dos cosas:
+   1. Al cargar la página, los bloques entran escalonados. Ordena la
+      lectura de arriba hacia abajo la primera vez.
+   2. La entrada recién agregada se marca un segundo con el rojo del
+      corrector, para que sepas dónde cayó sin buscarla.
+   ================================================================= */
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.cabecera,
+h2,
+.formulario,
+#lista,
+#archivo,
+.aviso,
+.barra-botones {
+  animation: entrar .4s cubic-bezier(.2, .7, .3, 1) backwards;
+}
+
+.cabecera        { animation-delay: 0s;    }
+h2               { animation-delay: .06s;  }
+.formulario      { animation-delay: .1s;   }
+.barra-botones   { animation-delay: .14s;  }
+#lista, #archivo { animation-delay: .18s;  }
+.aviso           { animation-delay: .22s;  }
+
+@keyframes marcar {
+  from { background: var(--rojo-tenue); box-shadow: inset 3px 0 0 var(--rojo); }
+  to   { background: transparent; box-shadow: inset 3px 0 0 transparent; }
+}
+
+.entrada.recien { animation: marcar 1.4s ease-out; }
+
+/* Si el sistema pide menos movimiento, se apaga todo. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
